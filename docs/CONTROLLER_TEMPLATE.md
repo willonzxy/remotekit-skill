@@ -38,5 +38,5 @@ interface ControllerTemplate {
 
 - 仅允许白名单布局 HTML 标签、安全内联 SVG 标签与 `rk-*` 交互标签；任何 `<script>`、`<iframe>`、`<style>`、`<foreignObject>`、`<use>` 等未授权标签直接拒绝。
 - 禁止所有 `on*` 事件属性、CSS 反斜杠转义、`@import`、`@font-face`、`expression()`、`javascript:` 等危险模式。
-- 默认零公网外链：`<img>` 的 `src`、`data-rk-src` 与 CSS `url()` 对公网域名仅放行在 `resourceOrigins` 中显式登记的 `https://` 或 `http://` 来源；私网局域网 IP（`10.x` / `172.16-31.x` / `192.168.x`）自动默认放行，无需手动填写，并与手机端页面 CSP 保持一致。
+- 默认零公网外链：`<img>` 的 `src`、`data-rk-src` 与 CSS `url()` 对公网域名仅放行在 `resourceOrigins` 中显式登记的 `https://` 或 `http://` 来源；官方内置同源贴图路径（严格匹配 `/template-assets/<name>.(webp|png|svg)`，禁止子目录与路径穿越）及私网局域网 IP（`10.x` / `172.16-31.x` / `192.168.x`）自动默认放行，无需手动填写，并与手机端页面 CSP 保持一致。
 - 单模板至多 200 个节点、16 层嵌套、总大小 ≤ 64 KB。
