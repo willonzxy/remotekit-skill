@@ -5,7 +5,7 @@ description: Integrate RemoteKit into any web host (games, business presentation
 
 # RemoteKit Integration Skill
 
-Use this skill when connecting any web screen (**Host** — multiplayer web games, PDF/PPTX presentation containers, or 50-player live voting screens) to mobile H5 controllers via RemoteKit. Developers only touch their web host — no separate phone app or controller server is required.
+Use this skill when connecting any web screen (**Host** — multiplayer web games, PDF presentation containers, or 300-player live voting screens) to mobile H5 controllers via RemoteKit. Developers only touch their web host — no separate phone app or controller server is required.
 
 ## Core Workflow
 
@@ -17,7 +17,7 @@ Use this skill when connecting any web screen (**Host** — multiplayer web game
      ```
 1. **Install & create a room on the Host**:
    - Use `RemoteKit.create({ appId, serverUrl, maxPlayers, approval, singleUse })` from `@remotekit/web-sdk` and call `mountQRCode(container)` so phones can scan and join.
-   - Scenario presets: Games (`maxPlayers: 4`), Business Presentation (`maxPlayers: 1, approval: true, singleUse: true`), Live Voting Big-Screen (`maxPlayers: 50`). For third-party web decks without source access, inject the CDN IIFE bundle (`cdn.global.js`) via a Tampermonkey Userscript.
+   - Scenario presets: Games (`maxPlayers: 4`), Business Presentation (`maxPlayers: 1, approval: true, singleUse: true`), Live Voting Big-Screen (`maxPlayers: 300`). For third-party web decks without source access, inject the CDN IIFE bundle (`cdn.global.js`) via a Tampermonkey Userscript.
 2. **Design a custom game-styled `ControllerTemplate` (v2.0)**:
    - Match the game's visual identity using plain HTML + scoped CSS (`{ version: '2.0', orientation: 'landscape' | 'portrait' | 'any', html, css }`).
    - Use RemoteKit's four built-in interactive tags (zero custom JS required — touch physics, 30 Hz throttling, and WebRTC joystick acceleration are automatic):
